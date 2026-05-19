@@ -69,7 +69,7 @@ Reason for failure: With the already imperfect TX model, the iterative feedback 
 
 3. Weighted rank‑1 PCA
 
-A weighted version of the rank‑1 filter was implemented, where channels with lower residual power were given higher weight in the covariance estimation (to compensate for uneven noise levels). This slightly improved the average from ~7.0 dB to ~7.08 dB, but the gain was marginal and the benefit did not justify the extra complexity for the final submission. We opted for the standard (unweighted) rank‑1 filter for simplicity and robustness.
+A weighted version of the rank‑1 filter was implemented, where channels with lower residual power were given higher weight in the covariance estimation (to compensate for uneven noise levels). This slightly improved the average from ~7.0 dB to ~7.08 dB, but the gain was marginal and the benefit did not justify the extra complexity for the final submission. I opted for the standard (unweighted) rank‑1 filter for simplicity and robustness.
 
 ## Summary of final choice
 The simplest extension of the baseline – adding only the external rank‑1 removal (using the standard, unweighted algorithm) – gave a robust, reproducible improvement to ~7 dB. All attempts to significantly enlarge the feature set or to iterate the estimation introduced instability and degraded performance. Therefore, the final solution keeps the original baseline TX model and appends the standard spatial rank‑1 filter.
